@@ -7,7 +7,7 @@
 
 ## Live Demonstration
 
-- **Live URL:** [https://thermolab-differential-equations.netlify.app](https://thermolab-differential-equations.netlify.app)
+- **Live URL (GitHub Pages):** [https://swaraylahais61-cloud.github.io/thermolab-differential-equations/](https://swaraylahais61-cloud.github.io/thermolab-differential-equations/)
 - **Repository:** [thermolab-differential-equations](https://github.com/swaraylahais61-cloud/thermolab-differential-equations)
 
 ---
@@ -30,7 +30,7 @@ ThermoLab includes a built-in **QR Share** module powered by the [`qrcode`](http
 - Strictly rejects `localhost`, `127.0.0.1`, private LAN IPs, and insecure `http://` links so broken development QR codes are never projected in a classroom.
 - Allows lecturers to **download the QR code as PNG** for presentation slides and **copy the public URL** (optionally embedding the active simulation parameters `T0`, `Ta`, `k`, `duration`, `t`).
 
-> Open [https://thermolab-differential-equations.netlify.app](https://thermolab-differential-equations.netlify.app) directly (or set `VITE_PUBLIC_APP_URL` in Netlify environment variables) to activate live QR code generation automatically.
+> Open [https://swaraylahais61-cloud.github.io/thermolab-differential-equations/](https://swaraylahais61-cloud.github.io/thermolab-differential-equations/) directly (or configure `VITE_PUBLIC_APP_URL`) to activate live QR code generation automatically.
 
 ---
 
@@ -248,7 +248,18 @@ npm run test:watch
 
 ---
 
-## Netlify Deployment
+## Deployment (GitHub Pages & Netlify)
+
+### GitHub Pages (Automated via GitHub Actions)
+
+ThermoLab includes [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which automatically runs tests, builds the Vite bundle for `/thermolab-differential-equations/`, and deploys `dist/` on every push to `main`:
+
+1. Open your GitHub repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Push to `main` (or run the workflow manually in the **Actions** tab).
+4. Visit `https://swaraylahais61-cloud.github.io/thermolab-differential-equations/`.
+
+### Netlify Deployment
 
 ThermoLab includes a ready-to-use [`netlify.toml`](netlify.toml) configuration:
 

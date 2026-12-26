@@ -9,7 +9,7 @@ export const REAL_WORLD_APPLICATIONS = Object.freeze([
     id: 'beverage-cooling',
     title: 'Beverage Cooling',
     subtitle: 'Coffee, tea, and insulated travel mugs',
-    image: '/images/beverage-cooling.svg',
+    image: './images/beverage-cooling.svg',
     imageAlt: 'Scientific notebook diagram showing a hot ceramic coffee cup and an exponential cooling curve toward 25°C',
     suggestedPreset: {
       initialTemp: 90,
@@ -30,7 +30,7 @@ export const REAL_WORLD_APPLICATIONS = Object.freeze([
     id: 'food-processing',
     title: 'Food Processing & Refrigeration',
     subtitle: 'Blast chilling and cold-chain safety',
-    image: '/images/food-refrigeration.svg',
+    image: './images/food-refrigeration.svg',
     imageAlt: 'Scientific notebook diagram showing cooked food cooling inside a 4°C chiller through the food safety danger zone',
     suggestedPreset: {
       initialTemp: 80,
@@ -51,7 +51,7 @@ export const REAL_WORLD_APPLICATIONS = Object.freeze([
     id: 'industrial-thermal',
     title: 'Industrial Thermal Processes',
     subtitle: 'Metal quenching, heat sinks, and electronics cooling',
-    image: '/images/industrial-thermal.svg',
+    image: './images/industrial-thermal.svg',
     imageAlt: 'Scientific notebook diagram comparing fast water quenching (high k) against slow air cooling (low k) for an industrial metal alloy',
     suggestedPreset: {
       initialTemp: 180,
@@ -72,7 +72,7 @@ export const REAL_WORLD_APPLICATIONS = Object.freeze([
     id: 'forensic-science',
     title: 'Forensic Science',
     subtitle: 'Post-mortem cooling (algor mortis) concepts',
-    image: '/images/forensic-science.svg',
+    image: './images/forensic-science.svg',
     imageAlt: 'Scientific notebook diagram showing back-extrapolation from two temperature measurements T(t1) and T(t2) toward an estimated initial time',
     suggestedPreset: {
       initialTemp: 37,
