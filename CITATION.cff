@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "ThermoLab: Interactive Differential Equations Simulator for Newton's Law of Cooling"
+message: "If you use ThermoLab in coursework, lectures, or educational research, please cite it using this metadata."
+type: software
+authors:
+  - name: "ThermoLab Contributors"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: MIT
+keywords:
+  - differential-equations
+  - newtons-law-of-cooling
+  - mathematics-education
+  - interactive-simulation
+  - open-source
+abstract: >-
+  ThermoLab is an open-source educational web application that helps university
+  students explore first-order linear ordinary differential equations through
+  interactive Newton's Law of Cooling simulations, inverse parameter estimation,
+  real-world case studies, and classroom presentation tools.

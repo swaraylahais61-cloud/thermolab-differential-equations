@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ThermoLab App Icon Large">
+  <rect width="512" height="512" rx="96" fill="#0F2544"/>
+  <g stroke="#1E3A5F" stroke-width="4">
+    <line x1="96" y1="128" x2="416" y2="128"/>
+    <line x1="96" y1="224" x2="416" y2="224"/>
+    <line x1="96" y1="320" x2="416" y2="320"/>
+    <line x1="176" y1="96" x2="176" y2="416"/>
+    <line x1="280" y1="96" x2="280" y2="416"/>
+    <line x1="384" y1="96" x2="384" y2="416"/>
+  </g>
+  <line x1="96" y1="378" x2="416" y2="378" stroke="#38BDF8" stroke-width="10" stroke-dasharray="22 14"/>
+  <path d="M106 132 C168 278, 266 346, 412 370" fill="none" stroke="#06B6D4" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="106" cy="132" r="30" fill="#F97316"/>
+</svg>

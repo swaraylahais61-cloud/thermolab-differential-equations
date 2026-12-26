@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ThermoLab — Learn. Simulate. Understand. Interactive open-source differential equations web simulator for Newton's Law of Cooling."
+    />
+    <meta name="theme-color" content="#0F2544" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>ThermoLab — Differential Equations &amp; Newton's Law of Cooling</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#simulator">Skip to simulator</a>
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Presentation Mode Top Banner -->
+    <div id="presentation-banner" class="presentation-banner" hidden>
+      <div class="container presentation-banner-inner">
+        <div>
+          <strong>Classroom Presentation Mode</strong> — Press <kbd>Esc</kbd> to return to full notebook view.
+        </div>
+        <div class="share-actions-row" style="margin-top: 0">
+          <button id="btn-toggle-fullscreen" type="button" class="btn btn-outline-light btn-sm">
+            Toggle Fullscreen
+          </button>
+          <button id="btn-exit-presentation" type="button" class="btn btn-secondary btn-sm">
+            Exit Presentation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Site Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#simulator">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="36" height="36" />
+          <span>
+            <span class="brand-title">ThermoLab</span>
+            <span class="brand-tagline">Learn. Simulate. Understand.</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary sections">
+          <ul id="primary-nav-list" class="nav-list">
+            <li><a class="nav-link is-active" href="#simulator">Simulator</a></li>
+            <li><a class="nav-link" href="#applications">Applications</a></li>
+            <li><a class="nav-link" href="#experiment">Experiment</a></li>
+            <li><a class="nav-link" href="#quiz">Challenge</a></li>
+            <li><a class="nav-link" href="#share">QR Share</a></li>
+          </ul>
+
+          <button
+            id="btn-presentation-mode"
+            type="button"
+            class="btn btn-accent btn-sm"
+            aria-pressed="false"
+            title="Toggle classroom presentation mode (Shift+P)"
+          >
+            Presentation Mode
+          </button>
+
+          <button
+            id="nav-toggle"
+            type="button"
+            class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav-list"
+            aria-label="Toggle navigation menu"
+          >
+            Menu
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Compact Scientific Notebook Intro -->
+    <section class="page-intro" aria-label="Application overview">
+      <div class="container page-intro-grid">
+        <div>
+          <h1>Newton&rsquo;s Law of Cooling Interactive Lab</h1>
+          <p>
+            Explore first-order linear differential equations by adjusting initial temperature,
+            ambient environment, and cooling rate&mdash;supporting both cooling and warming toward
+            equilibrium.
+          </p>
+        </div>
+        <div class="intro-badges" aria-label="Units and mathematical model">
+          <span class="tag tag-cyan">ODE: dT/dt = &minus;k(T &minus; Ta)</span>
+          <span class="tag">Temperature: &deg;C</span>
+          <span class="tag tag-orange">Time: minutes</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <!-- 1. PRIMARY SIMULATOR -->
+      <section id="simulator" class="section-block" aria-labelledby="simulator-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Interactive Differential Equations</span>
+              <h2 id="simulator-heading">Thermal Simulator</h2>
+            </div>
+            <span id="readout-status-badge" class="tag" data-status="idle">Ready</span>
+          </div>
+
+          <!-- Live Readout KPI Strip -->
+          <div class="kpi-strip" aria-label="Live mathematical readouts">
+            <div class="kpi-card kpi-card-primary">
+              <div class="kpi-label">
+                <span>Current Temperature T(t)</span>
+              </div>
+              <div id="readout-current-temp" class="kpi-value">64.42&deg;C</div>
+              <span id="readout-process-badge" class="process-pill" data-process="cooling">
+                &darr; Cooling toward Ta
+              </span>
+            </div>
+
+            <div class="kpi-card kpi-card-cyan">
+              <div class="kpi-label"><span>Instantaneous Rate dT/dt</span></div>
+              <div id="readout-cooling-rate" class="kpi-value">-1.97 &deg;C/min</div>
+              <div class="kpi-meta">Slope of T(t) tangent line</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Elapsed Time t</span></div>
+              <div id="readout-elapsed-time" class="kpi-value">10.0 min / 60 min</div>
+              <div class="kpi-meta">Scrub slider or press Start</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Gap to Ambient (T &minus; Ta)</span></div>
+              <div id="readout-ambient-gap" class="kpi-value">+39.42&deg;C</div>
+              <div class="progress-track">
+                <div
+                  id="readout-progress-fill"
+                  class="progress-fill"
+                  role="progressbar"
+                  aria-label="Progress toward ambient temperature"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="39.3"
+                ></div>
+              </div>
+              <div id="readout-progress-text" class="kpi-meta">39.3% of gap to Ta closed</div>
+            </div>
+          </div>
+
+          <!-- Main Two-Column Dashboard -->
+          <div class="simulator-grid">
+            <!-- Left Column: Controls, Presets, Comparison -->
+            <aside class="panel" aria-label="Simulation controls">
+              <div class="panel-header">
+                <h3 class="panel-title">Parameters &amp; Controls</h3>
+                <label class="sr-only" for="input-playback-speed">Playback speed</label>
+                <select id="input-playback-speed" class="select-input" style="width: auto">
+                  <option value="1">1&times; speed</option>
+                  <option value="2">2&times; speed</option>
+                  <option value="5">5&times; speed</option>
+                </select>
+              </div>
+
+              <div class="playback-bar" role="group" aria-label="Simulation playback">
+                <button id="btn-sim-start" type="button" class="btn btn-primary">Start</button>
+                <button id="btn-sim-pause" type="button" class="btn btn-secondary" disabled>
+                  Pause
+                </button>
+                <button id="btn-sim-reset" type="button" class="btn btn-secondary">Reset</button>
+              </div>
+
+              <div class="scrubber-row">
+                <div class="control-header">
+                  <label for="input-elapsed-time">Inspect Time (t)</label>
+                  <span id="scrubber-time-value" class="control-unit">10.0 min</span>
+                </div>
+                <input
+                  id="input-elapsed-time"
+                  type="range"
+                  min="0"
+                  max="60"
+                  step="0.5"
+                  value="10"
+                />
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="input-initial-temp">Initial Temperature (T<sub>0</sub>)</label>
+                  <span class="control-unit">&deg;C</span>
+                </div>
+                <div class="control-input-row">
+                  <input
+                    id="input-initial-temp-range"
+                    type="range"
+                    min="-40"
+                    max="200"
+                    step="1"
+                    value="90"
+                    aria-label="Initial temperature slider"
+                  />
+                  <input
+                    id="input-initial-temp"
+                    class="number-input"
+                    type="number"
+                    min="-273.15"
+                    max="1000"
+                    step="0.5"
+                    value="90"
+                  />
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="input-ambient-temp">Ambient Temperature (T<sub>a</sub>)</label>
+                  <span class="control-unit">&deg;C</span>
+                </div>
+                <div class="control-input-row">
+                  <input
+                    id="input-ambient-temp-range"
+                    type="range"
+                    min="-40"
+                    max="100"
+                    step="1"
+                    value="25"
+                    aria-label="Ambient temperature slider"
+                  />
+                  <input
+                    id="input-ambient-temp"
+                    class="number-input"
+                    type="number"
+                    min="-273.15"
+                    max="1000"
+                    step="0.5"
+                    value="25"
+                  />
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="input-k">Cooling Constant (k)</label>
+                  <span class="control-unit">min<sup>&minus;1</sup></span>
+                </div>
+                <div class="control-input-row">
+                  <input
+                    id="input-k-range"
+                    type="range"
+                    min="0.005"
+                    max="0.25"
+                    step="0.005"
+                    value="0.05"
+                    aria-label="Cooling constant slider"
+                  />
+                  <input
+                    id="input-k"
+                    class="number-input"
+                    type="number"
+                    min="0.0001"
+                    max="5"
+                    step="0.005"
+                    value="0.05"
+                  />
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label for="input-duration">Simulation Duration</label>
+                  <span class="control-unit">minutes</span>
+                </div>
+                <div class="control-input-row">
+                  <input
+                    id="input-duration-range"
+                    type="range"
+                    min="10"
+                    max="240"
+                    step="5"
+                    value="60"
+                    aria-label="Simulation duration slider"
+                  />
+                  <input
+                    id="input-duration"
+                    class="number-input"
+                    type="number"
+                    min="1"
+                    max="1440"
+                    step="5"
+                    value="60"
+                  />
+                </div>
+              </div>
+
+              <div id="controls-error" class="alert-error" role="alert" hidden></div>
+
+              <!-- Example Presets -->
+              <div class="presets-section">
+                <h4 class="panel-title" style="font-size: 0.92rem">Example Presets</h4>
+                <div id="preset-buttons" class="presets-grid"></div>
+              </div>
+
+              <!-- Two-Scenario Comparison Mode -->
+              <div class="comparison-section">
+                <label class="toggle-label">
+                  <input id="toggle-comparison" type="checkbox" />
+                  <span>Compare Two Scenarios (A vs B)</span>
+                </label>
+
+                <div id="comparison-controls-panel" class="comparison-fields" hidden>
+                  <div class="comparison-inputs-grid">
+                    <div>
+                      <label for="input-comp-t0">B: T<sub>0</sub> (&deg;C)</label>
+                      <input
+                        id="input-comp-t0"
+                        class="number-input"
+                        type="number"
+                        step="1"
+                        value="90"
+                      />
+                    </div>
+                    <div>
+                      <label for="input-comp-ta">B: T<sub>a</sub> (&deg;C)</label>
+                      <input
+                        id="input-comp-ta"
+                        class="number-input"
+                        type="number"
+                        step="1"
+                        value="25"
+                      />
+                    </div>
+                    <div>
+                      <label for="input-comp-k">B: k (min<sup>&minus;1</sup>)</label>
+                      <input
+                        id="input-comp-k"
+                        class="number-input"
+                        type="number"
+                        min="0.001"
+                        step="0.005"
+                        value="0.02"
+                      />
+                    </div>
+                  </div>
+                  <div id="comparison-error" class="alert-error" role="alert" hidden></div>
+                  <p id="comparison-summary" class="comparison-summary"></p>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Column: Graph + Analytical Equation Panel -->
+            <div class="simulator-visual-col">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3 class="panel-title">Temperature vs. Time Curve</h3>
+                  <span class="tag tag-cyan">Analytical Solution</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas
+                    id="temperature-chart"
+                    role="img"
+                    aria-label="Temperature versus time graph for Newton's Law of Cooling"
+                  ></canvas>
+                </div>
+              </div>
+
+              <div class="panel" aria-labelledby="equation-panel-heading">
+                <div class="panel-header">
+                  <h3 id="equation-panel-heading" class="panel-title">
+                    Analytical Equation &amp; Mathematical Interpretation
+                  </h3>
+                  <span class="tag tag-orange">KaTeX Live</span>
+                </div>
+
+                <div class="equations-grid">
+                  <div class="equation-box">
+                    <span class="equation-caption">Differential Equation (ODE)</span>
+                    <div id="equation-ode"></div>
+                  </div>
+                  <div class="equation-box">
+                    <span class="equation-caption">Analytical Solution</span>
+                    <div id="equation-analytical"></div>
+                  </div>
+                </div>
+
+                <div class="equation-box equation-box-live">
+                  <span class="equation-caption">Live Substituted Evaluation</span>
+                  <div id="equation-substituted"></div>
+                </div>
+
+                <div class="equation-metrics-row">
+                  <div class="metric-chip">
+                    <span>Half-Difference Time t<sub>1/2</sub> = ln(2)/k</span>
+                    <strong id="metric-half-time">13.86 min</strong>
+                  </div>
+                  <div class="metric-chip">
+                    <span>Time Constant &tau; = 1/k</span>
+                    <strong id="metric-time-constant">20.00 min</strong>
+                  </div>
+                </div>
+
+                <p id="equation-explanation-text" class="explanation-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REAL-WORLD APPLICATIONS -->
+      <section id="applications" class="section-block" aria-labelledby="applications-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Applied Differential Equations</span>
+              <h2 id="applications-heading">Real-World Applications &amp; Model Boundaries</h2>
+              <p class="section-description">
+                Newton&rsquo;s Law of Cooling provides a foundational first-order model across food
+                science, engineering, and forensics&mdash;yet knowing where the simplified model
+                breaks down is just as important as solving the equation.
+              </p>
+            </div>
+          </div>
+
+          <div id="applications-grid" class="applications-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. EXPERIMENTAL MODE -->
+      <section id="experiment" class="section-block" aria-labelledby="experiment-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Inverse Parameter Estimation</span>
+              <h2 id="experiment-heading">Experimental Mode: Estimate Cooling Constant k</h2>
+              <p class="section-description">
+                Enter two thermometer readings and an elapsed time to solve analytically for your
+                experiment&rsquo;s cooling constant k, then load it directly into the simulator.
+              </p>
+            </div>
+          </div>
+
+          <div class="experiment-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Lab Data Calculator</h3>
+                <span class="tag tag-cyan">Domain Validated</span>
+              </div>
+
+              <div class="equation-box" style="margin-bottom: var(--space-4)">
+                <span class="equation-caption">Inverse Formula</span>
+                <div id="experiment-formula"></div>
+              </div>
+
+              <form id="experiment-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="field-stack">
+                    <label for="exp-t0">Initial Temp T<sub>0</sub> (&deg;C)</label>
+                    <input
+                      id="exp-t0"
+                      class="number-input"
+                      type="number"
+                      step="0.1"
+                      value="90"
+                      required
+                    />
+                  </div>
+                  <div class="field-stack">
+                    <label for="exp-ta">Ambient Temp T<sub>a</sub> (&deg;C)</label>
+                    <input
+                      id="exp-ta"
+                      class="number-input"
+                      type="number"
+                      step="0.1"
+                      value="25"
+                      required
+                    />
+                  </div>
+                  <div class="field-stack">
+                    <label for="exp-observed-temp">Measured Temp T(t) (&deg;C)</label>
+                    <input
+                      id="exp-observed-temp"
+                      class="number-input"
+                      type="number"
+                      step="0.1"
+                      value="64.42"
+                      required
+                    />
+                  </div>
+                  <div class="field-stack">
+                    <label for="exp-time">Elapsed Time t (minutes)</label>
+                    <input
+                      id="exp-time"
+                      class="number-input"
+                      type="number"
+                      min="0.01"
+                      step="0.5"
+                      value="10"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Calculate Cooling Constant k</button>
+              </form>
+
+              <div id="experiment-error" class="alert-error" role="alert" hidden></div>
+
+              <div id="experiment-result" class="exp-result-card" aria-live="polite" hidden>
+                <div class="kpi-label"><span>Estimated Cooling Constant k</span></div>
+                <div id="exp-result-k" class="exp-result-k">0.05000 min&minus;1</div>
+                <div class="equation-metrics-row">
+                  <div class="metric-chip">
+                    <span>Half-Difference Time</span>
+                    <strong id="exp-result-halftime">&mdash;</strong>
+                  </div>
+                  <div class="metric-chip">
+                    <span>Time Constant &tau;</span>
+                    <strong id="exp-result-tau">&mdash;</strong>
+                  </div>
+                </div>
+                <p id="exp-result-steps" class="explanation-text" style="margin-bottom: var(--space-3)"></p>
+                <button id="btn-apply-experiment" type="button" class="btn btn-accent btn-sm">
+                  Apply Estimated k to Simulator
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Mathematical Domain &amp; Lab Assumptions</h3>
+              </div>
+              <p class="explanation-text">
+                Because k depends on a natural logarithm and division by elapsed time, valid
+                experimental inputs must satisfy strict mathematical and physical conditions:
+              </p>
+              <ul class="assumptions-list">
+                <li>
+                  <strong>Strictly positive elapsed time (t &gt; 0):</strong> Division by zero is
+                  undefined, and negative time cannot measure forward cooling.
+                </li>
+                <li>
+                  <strong>Non-equilibrium start (T<sub>0</sub> &ne; T<sub>a</sub>):</strong> If the
+                  object starts at ambient temperature, (T<sub>0</sub> &minus; T<sub>a</sub>) = 0
+                  causes division by zero.
+                </li>
+                <li>
+                  <strong>Measured T strictly between T<sub>0</sub> and T<sub>a</sub>:</strong>
+                  Ensures 0 &lt; (T &minus; T<sub>a</sub>)/(T<sub>0</sub> &minus; T<sub>a</sub>) &lt;
+                  1 so ln(&middot;) is defined and yields a positive constant k &gt; 0.
+                </li>
+                <li>
+                  <strong>Constant surroundings &amp; uniform temperature:</strong> Ambient
+                  temperature T<sub>a</sub> must stay steady and internal temperature gradients must
+                  be small (Biot number Bi &lt; 0.1).
+                </li>
+                <li>
+                  <strong>No phase change or internal heat generation:</strong> Melting ice,
+                  evaporation, or active heating elements violate the simple single-constant ODE.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE LEARNING CHALLENGE -->
+      <section id="quiz" class="section-block" aria-labelledby="quiz-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Check Your Understanding</span>
+              <h2 id="quiz-heading">Interactive Learning Challenge</h2>
+              <p class="section-description">
+                Test your intuition and analytical skills with five differential-equations
+                questions. Immediate explanations follow every selection.
+              </p>
+            </div>
+            <div class="quiz-toolbar">
+              <span id="quiz-score-display" class="quiz-score-pill" aria-live="polite">
+                Score: 0 / 5 (0 answered)
+              </span>
+              <button id="btn-quiz-reset" type="button" class="btn btn-secondary btn-sm">
+                Reset Challenge
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-questions-container" class="quiz-list"></div>
+          <div id="quiz-summary" class="quiz-summary" role="status" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <!-- 5. QR SHARING -->
+      <section id="share" class="section-block" aria-labelledby="share-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Classroom Distribution</span>
+              <h2 id="share-heading">Share Simulator via Real QR Code</h2>
+              <p class="section-description">
+                Generate a verified QR code pointing to your live deployed HTTPS URL so students in
+                a lecture hall can scan and run the simulation on their own phones.
+              </p>
+            </div>
+          </div>
+
+          <div class="share-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Public Deployment URL</h3>
+                <span class="tag tag-orange">HTTPS Only</span>
+              </div>
+
+              <div class="field-stack">
+                <label for="share-url-input">Deployed Website URL (Netlify / Public HTTPS)</label>
+                <input
+                  id="share-url-input"
+                  class="text-input"
+                  type="url"
+                  placeholder="https://your-thermolab-site.netlify.app"
+                  autocomplete="url"
+                />
+              </div>
+
+              <label class="toggle-label" style="margin-top: var(--space-3)">
+                <input id="share-include-params" type="checkbox" checked />
+                <span>Include current simulator parameters in the shared URL</span>
+              </label>
+
+              <div class="share-actions-row">
+                <button id="btn-qr-generate" type="button" class="btn btn-primary">
+                  Generate QR Code
+                </button>
+                <button id="btn-qr-download" type="button" class="btn btn-secondary" disabled>
+                  Download QR (PNG)
+                </button>
+                <button id="btn-share-copy" type="button" class="btn btn-secondary" disabled>
+                  Copy Public URL
+                </button>
+              </div>
+
+              <div id="share-feedback" class="share-feedback" aria-live="polite"></div>
+
+              <hr style="border: 0; border-top: 1px solid var(--color-border-subtle); margin: var(--space-4) 0" />
+
+              <h4 class="panel-title" style="font-size: 0.92rem; margin-bottom: var(--space-2)">
+                How Students Scan &amp; Join
+              </h4>
+              <ol class="assumptions-list" style="margin-top: 0">
+                <li>Deploy ThermoLab to Netlify (or another public HTTPS host).</li>
+                <li>Open your live HTTPS URL (or paste it above) to generate a real QR matrix.</li>
+                <li>Project the QR code or download the PNG for lecture slides.</li>
+                <li>Students scan with any smartphone camera to open the live simulator immediately.</li>
+              </ol>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">Live Scannable QR Code</h3>
+              </div>
+
+              <div class="qr-stage">
+                <canvas
+                  id="qr-canvas"
+                  class="qr-canvas"
+                  width="240"
+                  height="240"
+                  aria-label="QR code for public ThermoLab deployment"
+                  hidden
+                ></canvas>
+
+                <div id="qr-blocked-notice" class="alert-info" role="status">
+                  Checking deployment URL&hellip;
+                </div>
+
+                <div id="qr-active-url" class="qr-url-code">No verified public URL active</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>ThermoLab</strong> &mdash; Learn. Simulate. Understand. Open-source educational
+          project for Differential Equations (Newton&rsquo;s Law of Cooling).
+        </div>
+        <div>MIT Licensed &middot; Built with Vite, Chart.js, KaTeX &amp; Vitest</div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
