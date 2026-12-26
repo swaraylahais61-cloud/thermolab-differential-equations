@@ -7,7 +7,7 @@
 
 ## Live Demonstration
 
-- **Live URL (GitHub Pages):** [https://swaraylahais61-cloud.github.io/thermolab-differential-equations/](https://swaraylahais61-cloud.github.io/thermolab-differential-equations/)
+- **Live URL:** [https://themolab.netlify.app](https://themolab.netlify.app)
 - **Repository:** [thermolab-differential-equations](https://github.com/swaraylahais61-cloud/thermolab-differential-equations)
 
 ---
@@ -30,7 +30,7 @@ ThermoLab includes a built-in **QR Share** module powered by the [`qrcode`](http
 - Strictly rejects `localhost`, `127.0.0.1`, private LAN IPs, and insecure `http://` links so broken development QR codes are never projected in a classroom.
 - Allows lecturers to **download the QR code as PNG** for presentation slides and **copy the public URL** (optionally embedding the active simulation parameters `T0`, `Ta`, `k`, `duration`, `t`).
 
-> Open [https://swaraylahais61-cloud.github.io/thermolab-differential-equations/](https://swaraylahais61-cloud.github.io/thermolab-differential-equations/) directly (or configure `VITE_PUBLIC_APP_URL`) to activate live QR code generation automatically.
+> Open [https://themolab.netlify.app](https://themolab.netlify.app) directly (or configure `VITE_PUBLIC_APP_URL`) to activate live QR code generation automatically.
 
 ---
 
